@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página no encontrada — Pan & Más</title>
+  <meta name="description" content="Esta página no existe. Vuelve al inicio de Pan &amp; Más." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://panmasbarcelona.vercel.app/404" />
+
+  <!-- Fonts preload -->
+  <link rel="preload" as="font" type="font/woff2"
+        href="fonts/playfair-display-700.woff2" crossorigin="anonymous" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --cream:       #fcf9f3;
+      --terracotta:  #9a442d;
+      --terracotta-lt: #e07a5f;
+      --espresso:    #322514;
+      --sage:        #81b29a;
+      --text-body:   #1c1c18;
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+    /* ── Font-face ── */
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('fonts/playfair-display-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'DM Sans';
+      src: url('fonts/dm-sans-400.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--text-body);
+      font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .logo {
+      width: 64px;
+      height: auto;
+      margin-bottom: 2rem;
+      border-radius: 0.5rem;
+    }
+
+    .code {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(6rem, 20vw, 12rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--terracotta);
+      letter-spacing: -0.04em;
+      opacity: 0.18;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+    }
+
+    .overline {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--espresso);
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-body);
+      opacity: 0.75;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 0.875rem 2rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--terracotta-lt);
+      transform: translateY(-2px);
+      outline: none;
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 3px;
+    }
+
+    .page-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="code" aria-hidden="true">404</div>
+    <div class="content">
+      <img src="images/Logo.webp"
+           onerror="this.src='images/logo.png'"
+           alt="Pan &amp; Más" class="logo" width="64" height="64" />
+      <span class="overline">Error 404</span>
+      <h1>Esta página no existe</h1>
+      <p>Puede que hayas seguido un enlace roto o que la dirección haya cambiado. Vuelve al inicio y encuentra lo que buscas.</p>
+      <a href="/" class="btn-primary">Volver al inicio</a>
+    </div>
+  </div>
+</body>
+</html>

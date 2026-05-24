@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pan &amp; Más Barcelona - Artisan Brunch</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "espresso-dark": "#322514",
+                        "inverse-on-surface": "#f3f0ea",
+                        "on-secondary-container": "#3d6c57",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1c1c18",
+                        "primary-fixed": "#ffdbd2",
+                        "outline-variant": "#dbc1ba",
+                        "outline": "#88726d",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#f7dfc4",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#544431",
+                        "on-surface-variant": "#55423e",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#b8ebd1",
+                        "on-primary-fixed-variant": "#7c2e19",
+                        "tertiary-fixed-dim": "#d9c3aa",
+                        "inverse-surface": "#31312d",
+                        "soft-terracotta": "#E07A5F",
+                        "surface-container": "#f0eee8",
+                        "primary-fixed-dim": "#ffb4a1",
+                        "warm-cream": "#F9F6F0",
+                        "surface-container-highest": "#e5e2dc",
+                        "secondary-fixed-dim": "#9fd1b8",
+                        "background": "#fcf9f3",
+                        "surface-tint": "#9a442d",
+                        "on-primary-container": "#5b1604",
+                        "surface-container-low": "#f6f3ed",
+                        "surface-variant": "#e5e2dc",
+                        "on-tertiary-container": "#3a2c1b",
+                        "on-secondary-fixed": "#002115",
+                        "surface": "#fcf9f3",
+                        "tertiary": "#6d5c47",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#386753",
+                        "surface-dim": "#dcdad4",
+                        "tertiary-container": "#a7937c",
+                        "surface-container-high": "#ebe8e2",
+                        "on-primary": "#ffffff",
+                        "sage-green": "#81B29A",
+                        "primary-container": "#e07a5f",
+                        "secondary-fixed": "#bbeed4",
+                        "on-primary-fixed": "#3c0800",
+                        "surface-bright": "#fcf9f3",
+                        "primary": "#9a442d",
+                        "on-tertiary-fixed": "#251909",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb4a1",
+                        "on-secondary-fixed-variant": "#1f4f3c",
+                        "on-surface": "#1c1c18"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Montserrat"],
+                        "body-sm": ["Montserrat"],
+                        "label-caps": ["Montserrat"],
+                        "headline-xl": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "headline-xl-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-xl": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-xl-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>body {
+    background-color: theme("colors.warm-cream");
+    color: theme("colors.espresso-dark")
+    }
+.hero-bg {
+    background-image: linear-gradient(to bottom, rgba(50, 37, 20, 0.4), rgba(50, 37, 20, 0.7)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuCXTcQh-lh-bW3cJ0yEaJLpahNYMK8M8dmmUl-w64axgsMas-L0TDRQr0w3uHtiUhMgVPcukIgSsPdzoO_BTqLsUr3TwBsbIwV0t8YaQ9Fby575_CpmcKTz2cZiEqYF7g5kLhmYCkLFQr2gm-63SUOKRUi1Yc-ncVsaRf2_sq6QIGPUfUxcY8hYiqfH4VT5xnWGpt_gUL8OoNrJDNFPZEFbk6DDxOT9pBj_x8g9elbBrbeGmDJqhAsO54eb_OQeJgDhEvxxRY0CcAY);
+    background-size: cover;
+    background-position: center
+    }
+.dotted-leader {
+    border-bottom: 2px dotted theme("colors.outline");
+    flex-grow: 1;
+    margin: 0 16px;
+    position: relative;
+    top: -6px
+    }
+.glass-card {
+    background: rgba(249, 246, 240, 0.85);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(50, 37, 20, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.6)
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased font-body-md selection:bg-soft-terracotta selection:text-white">
+<!-- TopAppBar Shared Component -->
+<header class="sticky top-0 w-full bg-warm-cream/90 backdrop-blur-md dark:bg-espresso-dark/90 shadow-sm z-50 transition-all duration-300">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-[1280px] mx-auto">
+<button aria-label="Menu" class="text-espresso-dark dark:text-warm-cream hover:text-soft-terracotta transition-colors duration-300 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bakery_dining</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed tracking-tight">Pan &amp; Más</h1>
+<button aria-label="Menu" class="text-espresso-dark dark:text-warm-cream hover:text-soft-terracotta transition-colors duration-300 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="hero-bg min-h-[751px] flex flex-col justify-end pb-16 px-margin-mobile md:px-margin-desktop relative" data-alt="A beautiful, sun-drenched brunch spread on a rustic wooden table in a Barcelona café. High-quality artisanal sourdough bread, vibrant avocado toast, and perfectly poured latte art are featured. The lighting is warm and inviting, capturing the essence of a relaxed Mediterranean morning. The color palette emphasizes warm creams, rich espresso browns, and soft terracotta accents, creating a cozy and premium editorial minimalism style.">
+<div class="max-w-2xl text-white z-10 animate-fade-in-up">
+<h2 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-6">Your Daily Brunch Ritual in Barcelona.</h2>
+<p class="font-body-lg text-body-lg text-warm-cream/90 mb-8 max-w-lg">Experience the perfect blend of artisanal sourdough, specialty coffee, and Mediterranean warmth in the heart of our neighborhood.</p>
+<a class="inline-block bg-soft-terracotta text-white px-8 py-4 rounded-lg font-label-caps text-label-caps uppercase tracking-wider hover:bg-espresso-dark transition-colors duration-300 shadow-md" href="#menu">View Menu</a>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="w-full md:w-1/2">
+<img alt="Baker preparing fresh bread" class="w-full h-[400px] object-cover rounded-xl shadow-[0px_4px_20px_rgba(50,37,20,0.05)] border-t border-white/60" data-alt="A close-up shot of artisan hands gently shaping sourdough dough on a wooden counter dusted with flour. The background is softly blurred, showing a cozy, warm-lit bakery interior. The lighting is natural and directional, highlighting the texture of the dough and the rustic environment. The color scheme is rich in espresso browns, warm creams, and natural wood tones, reflecting a handcrafted, Mediterranean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD66TDzUS-8u5mtVGEzxxqUQeX7_krYzR0z-6ey6DOs4isGZNtYu9iRJRMMSJjTJFerwwVloZeg5ZyKm_vk1THQiAkqgmTMKxGxGt5ZMgiaf_GGglwTV1s4W-oLGgDYMmV-SyLub7ksRzi30X30kudvMJ4EAlw9UxDFY_N8RgRyse3evF5dXdy8XP_smu3IWM8MG73lGG87lyriwno_p7v_bfkR5pbS9Wu3bVCgvLGwEDBvZSugCDpGCV__CioOElW_HLe8gEtC3g"/>
+</div>
+<div class="w-full md:w-1/2 space-y-6">
+<h3 class="font-headline-md text-headline-md text-espresso-dark">Crafted with Heritage</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">At Pan &amp; Más, we believe in the slow art of baking. Our sourdough starter has been nurtured for years, and our ingredients are sourced locally from farmers who share our passion for quality.</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Step into our cozy neighborhood haven, where the aroma of freshly roasted coffee and warm pastries invites you to slow down and savor the moment.</p>
+</div>
+</div>
+</section>
+<!-- Menu Section -->
+<section class="py-16 bg-surface-container-low px-margin-mobile md:px-margin-desktop" id="menu">
+<div class="max-w-3xl mx-auto">
+<h3 class="font-headline-md text-headline-md text-center mb-12 text-espresso-dark">Our Menu</h3>
+<div class="glass-card rounded-xl p-6 md:p-10 mb-8">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-6 border-b border-outline/20 pb-2">Savory &amp; Brunch</h4>
+<ul class="space-y-6">
+<li class="flex items-end">
+<div class="flex-shrink-0">
+<span class="font-headline-sm text-body-lg md:text-headline-sm text-espresso-dark">Avocado Toast</span>
+<span class="ml-3 inline-block bg-sage-green text-espresso-dark px-3 py-1 rounded-full font-label-caps text-label-caps align-middle">Must Try</span>
+</div>
+<div class="dotted-leader"></div>
+<span class="font-body-lg text-body-lg text-espresso-dark flex-shrink-0">€9.50</span>
+</li>
+<li class="flex items-end">
+<div class="flex-shrink-0">
+<span class="font-headline-sm text-body-lg md:text-headline-sm text-espresso-dark">Shakshuka</span>
+</div>
+<div class="dotted-leader"></div>
+<span class="font-body-lg text-body-lg text-espresso-dark flex-shrink-0">€12.00</span>
+</li>
+</ul>
+</div>
+<div class="glass-card rounded-xl p-6 md:p-10">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-6 border-b border-outline/20 pb-2">Coffee &amp; Drinks</h4>
+<ul class="space-y-6">
+<li class="flex items-end">
+<div class="flex-shrink-0">
+<span class="font-headline-sm text-body-lg md:text-headline-sm text-espresso-dark">Flat White</span>
+</div>
+<div class="dotted-leader"></div>
+<span class="font-body-lg text-body-lg text-espresso-dark flex-shrink-0">€3.50</span>
+</li>
+<li class="flex items-end">
+<div class="flex-shrink-0">
+<span class="font-headline-sm text-body-lg md:text-headline-sm text-espresso-dark">Pour Over</span>
+</div>
+<div class="dotted-leader"></div>
+<span class="font-body-lg text-body-lg text-espresso-dark flex-shrink-0">€4.50</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+<h3 class="font-headline-md text-headline-md text-center mb-10 text-espresso-dark">Moments</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<img class="aspect-square object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300" data-alt="A perfect latte with intricate fern leaf art on top, resting on a textured linen napkin next to a flaky almond croissant. The setting is a minimalist café table bathed in soft, natural morning light. The color palette focuses on warm creams, deep espresso tones, and subtle sage greens in the background, conveying a high-end Mediterranean brunch vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLkUIKycfzRP9Pj9LNmel9x07xDGctD9MmpJLxFIYFAT_Ctqo24fHWL8oDxyEI5g8qmU7_vheNI40vASO6VcL6J4i1S2yk2VP2E0GHcvsOg5x41ybaYcYZa4_EdLhpOwIlpRvhX9gV0mpvVTAHMRH8UmZ3EogmiIiubsEOigrnd0cV6Eeec_CKAzTEtQtl-3VDmcLnoGXw7swQG_lrntVi9M-qDUtSFBo_txPeU2HuUd53ATjnRbZxHMBQEXiiUG1hof2tlH63sFc"/>
+<img class="aspect-square object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300" data-alt="A vibrant, healthy brunch plate featuring poached eggs, fresh greens, and artisanal sourdough toast. The dish is presented on rustic ceramic dinnerware. The lighting highlights the vibrant colors of the food against a warm, light-mode background. The overall aesthetic is organic, fresh, and perfectly aligned with a premium Mediterranean café style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm5G1CUtcxldNAiJi7xt7XkdwbAtv5ypd6cDdxPbgP2TaeJVraHZQjEcPIrlZGyLUy57PUSDeXB9F5g4fHl809OjhbwPKEt4nUZWCrRCyLjzk4h7Lx8mHkNskHdZ8A2Q5ptWRHhTesAJm8Nuz4Jn1JjyeARvYhTfxUPB_fYosTW0PZAK2XznHoBvc47s3gqlRvD-7Bfv2L3nzfYFEp4UCfK-WuiRYIZLoRcbo8CwTg4GUg2Y6h2IYGonsUhC2SI-DrY_XeULqaJfQ"/>
+</div>
+</section>
+<!-- Find Us Section -->
+<section class="py-16 bg-surface-container px-margin-mobile md:px-margin-desktop">
+<div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-12 bg-warm-cream rounded-xl shadow-[0px_4px_20px_rgba(50,37,20,0.05)] overflow-hidden">
+<div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md text-espresso-dark mb-6">Find Us</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">Carrer de l'Artisan 12</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">08001 Barcelona, Spain</p>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2 mt-4">Hours</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Mon - Sun: 8:00 AM - 4:00 PM</p>
+<p class="font-headline-sm text-headline-sm text-soft-terracotta mt-8 italic">"Unwind with us."</p>
+</div>
+<div class="w-full md:w-1/2 min-h-[300px] bg-tertiary-fixed-dim relative">
+<!-- Placeholder for map -->
+<div class="absolute inset-0 flex items-center justify-center text-espresso-dark/50 font-body-md text-body-md" data-location="Barcelona" style="">
+                         Interactive Map Placeholder
+                     </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shared Component -->
+<footer class="w-full rounded-t-xl bg-espresso-dark dark:bg-on-background flex flex-col gap-6 p-margin-mobile w-full text-center mt-12">
+<h2 class="font-headline-sm text-headline-sm text-warm-cream">Pan &amp; Más</h2>
+<nav class="flex flex-wrap justify-center gap-6">
+<a class="font-body-sm text-body-sm text-warm-cream/80 hover:text-soft-terracotta transition-colors" href="#">About</a>
+<a class="font-body-sm text-body-sm text-warm-cream/80 hover:text-soft-terracotta transition-colors" href="#">Menu</a>
+<a class="font-body-sm text-body-sm text-warm-cream/80 hover:text-soft-terracotta transition-colors" href="#">Gallery</a>
+<a class="font-body-sm text-body-sm text-warm-cream/80 hover:text-soft-terracotta transition-colors" href="#">Find Us</a>
+<a class="font-body-sm text-body-sm text-warm-cream/80 hover:text-soft-terracotta transition-colors" href="#">Instagram</a>
+</nav>
+<p class="font-body-sm text-body-sm text-warm-cream/60 mt-4">© 2024 Pan &amp; Más Barcelona. Artisan Brunch &amp; Heritage.</p>
+</footer>
+<script>
+        // Simple script to handle top app bar background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

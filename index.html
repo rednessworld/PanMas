@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pan &amp; Más — Brunch, Bakery &amp; Coffee | Barcelona</title>
+  <meta name="description" content="Fusión español-asiática en el corazón de Barcelona. Brunch, bakery y café con ingredientes frescos. Gran Via de les Corts Catalanes, 654. Abierto lun–mié y vie–dom 08:00–22:00.">
+
+  <!-- Canonical + OG -->
+  <link rel="canonical" href="https://panmasbarcelona.vercel.app/">
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://panmasbarcelona.vercel.app/">
+  <meta property="og:title"       content="Pan &amp; Más — Brunch, Bakery &amp; Coffee | Barcelona">
+  <meta property="og:description" content="Fusión español-asiática en el corazón de Barcelona. Brunch, bakery y café. Gran Via, 654.">
+  <meta property="og:image"       content="https://panmasbarcelona.vercel.app/images/og-image.jpg">
+  <meta property="og:locale"      content="es_ES">
+  <meta property="og:site_name"   content="Pan &amp; Más Barcelona">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Pan &amp; Más — Brunch, Bakery &amp; Coffee | Barcelona">
+  <meta name="twitter:description" content="Fusión español-asiática en el corazón de Barcelona. Gran Via, 654.">
+  <meta name="twitter:image"       content="https://panmasbarcelona.vercel.app/images/og-image.jpg">
+
+  <!-- Preload hero image -->
+  <link rel="preload" as="image"
+        href="images/Hero.png"
+        imagesizes="100vw">
+
+  <!-- Preload heading font -->
+  <link rel="preload" href="fonts/AveriaSerifLibre-Bold.ttf"
+        as="font" type="font/truetype" crossorigin>
+
+  <!-- Favicon (create favicon.svg before launch) -->
+  <link rel="icon"             href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest"         href="site.webmanifest">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Pan & Más",
+    "description": "Brunch café de fusión español-asiático en Barcelona. Brunch, bakery y café de especialidad.",
+    "url": "https://panmasbarcelona.vercel.app",
+    "telephone": "+34600000000",
+    "priceRange": "€€",
+    "servesCuisine": ["Spanish", "Asian", "Brunch"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Gran Via de les Corts Catalanes, 654",
+      "addressLocality": "Barcelona",
+      "postalCode": "08010",
+      "addressCountry": "ES"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 41.3866,
+      "longitude": 2.1627
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Friday", "Saturday", "Sunday"],
+        "opens": "08:00",
+        "closes": "22:00"
+      }
+    ],
+    "image": "https://panmasbarcelona.vercel.app/images/exterior.jpg",
+    "sameAs": ["https://www.instagram.com/panymasbarcelona"]
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       LOADING SCREEN
+  ══════════════════════════════════════════════ -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <p class="loader__logo">Pan &amp; Más</p>
+    <p class="loader__sub" data-i18n="loader.sub">Brunch · Bakery · Coffee</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SKIP NAV (first focusable element)
+  ══════════════════════════════════════════════ -->
+  <a href="#main" class="skip-nav">Saltar al contenido</a>
+
+  <!-- ══════════════════════════════════════════════
+       NAVIGATION (fixed, transparent → cream on scroll)
+  ══════════════════════════════════════════════ -->
+  <nav id="nav" data-i18n-aria="nav.aria" aria-label="Navegación principal">
+    <div class="container nav__inner">
+
+      <!-- Logo -->
+      <a href="#" class="nav__logo">
+        <img src="images/logo.png" alt="Pan &amp; Más">
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav__links" role="list">
+        <li><a href="#about"   data-i18n="nav.about">Nosotros</a></li>
+        <li><a href="#menu"    data-i18n="nav.menu">Menú</a></li>
+        <li><a href="#drinks"  data-i18n="nav.drinks">Bebidas</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Galería</a></li>
+        <li><a href="#find-us" data-i18n="nav.findus">Encuéntranos</a></li>
+      </ul>
+
+      <!-- Right: lang switcher + reserve + hamburger -->
+      <div class="nav__right">
+        <div class="nav__lang" aria-label="Cambiar idioma">
+          <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
+          <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="#find-us" class="btn btn--primary btn--sm nav__reserve" data-i18n="nav.reserve">Reservar</a>
+
+        <button id="nav-toggle"
+                class="nav__toggle"
+                aria-expanded="false"
+                aria-controls="nav-mobile"
+                data-i18n-aria="nav.toggle.open"
+                aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div id="nav-mobile"
+       class="nav__mobile"
+       role="dialog"
+       aria-modal="true"
+       aria-hidden="true"
+       aria-label="Menú de navegación móvil">
+    <a href="#about"   data-i18n="nav.about">Nosotros</a>
+    <a href="#menu"    data-i18n="nav.menu">Menú</a>
+    <a href="#drinks"  data-i18n="nav.drinks">Bebidas</a>
+    <a href="#gallery" data-i18n="nav.gallery">Galería</a>
+    <a href="#find-us" data-i18n="nav.findus">Encuéntranos</a>
+    <a href="#find-us" class="btn btn--primary" data-i18n="nav.reserve">Reservar</a>
+    <div class="nav__lang" aria-label="Cambiar idioma">
+      <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+      <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
+      <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════════ -->
+  <main id="main">
+
+    <!-- ────────────────────────────────────────
+         HERO
+    ──────────────────────────────────────── -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <h1 class="sr-only">Pan &amp; Más — Brunch, Bakery &amp; Coffee | Barcelona</h1>
+
+      <!-- Full-bleed background photo -->
+      <div class="hero__bg" aria-hidden="true">
+        <img id="hero-parallax-img"
+             src="images/Hero.png"
+             alt=""
+             fetchpriority="high"
+             loading="eager"
+             decoding="auto"
+             width="1920"
+             height="1080">
+        <div class="hero__overlay" aria-hidden="true"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="hero__content container">
+        <div class="hero__logo-wrap">
+          <img src="images/logo.png" alt="Pan &amp; Más">
+        </div>
+
+        <span class="hero__eyebrow" data-i18n="hero.eyebrow">Brunch · Bakery · Coffee · Barcelona</span>
+
+        <h2 id="hero-heading" class="hero__headline" data-i18n="hero.headline">
+          Barcelona todavía no lo sabe...<br>pero va a necesitar este brunch.
+        </h2>
+
+        <p class="hero__sub" data-i18n="hero.sub">
+          Fusión español-asiática en el corazón de Barcelona.
+        </p>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────────────
+         ABOUT
+    ──────────────────────────────────────── -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about__grid">
+
+          <!-- Image (mobile: top, desktop: right) -->
+          <div class="about__image-wrap reveal--scale">
+            <picture>
+              <img src="images/food14.png"
+                   alt="Pan &amp; Más brunch spread"
+                   class="about__image"
+                   loading="lazy"
+                   decoding="async"
+                   width="720"
+                   height="520">
+            </picture>
+            <div class="about__badge" aria-hidden="true">
+              <p class="about__badge-title" data-i18n="about.badge.title">Gran Via, 654</p>
+              <p class="about__badge-sub" data-i18n="about.badge.sub">Barcelona, España</p>
+            </div>
+          </div>
+
+          <!-- Text -->
+          <div class="about__text">
+            <span class="section-label reveal" data-i18n="about.label">Nuestra historia</span>
+            <h2 id="about-heading" class="reveal--heading" data-i18n="about.heading">
+              Donde Europa se encuentra con Asia, al desayuno.
+            </h2>
+            <p class="reveal" style="transition-delay: 80ms" data-i18n="about.p1">
+              En Pan &amp; Más hemos tomado lo mejor del brunch europeo y la cultura café asiática y los hemos mezclado con mucho cariño. El resultado: una carta que no te esperabas, en el sitio donde menos te lo imaginabas.
+            </p>
+            <p class="reveal" style="transition-delay: 160ms" data-i18n="about.p2">
+              Bagels con huevos Benedict, arroz con filete y huevo onsen, bubble teas artesanales, kakigori japonés... Somos raros, lo sabemos. Y por eso nos quieren.
+            </p>
+            <a href="#menu" class="btn btn--secondary reveal" style="transition-delay: 240ms" data-i18n="about.cta">
+              Ver la carta completa
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────────────
+         MENU
+    ──────────────────────────────────────── -->
+    <section id="menu" class="section section--alt" aria-labelledby="menu-heading">
+      <div class="container">
+
+        <div>
+          <span class="section-label reveal" data-i18n="menu.label">Lo que servimos</span>
+          <h2 id="menu-heading" class="reveal--heading" data-i18n="menu.heading">Nuestra Carta</h2>
+          <p class="section__desc reveal" style="margin-bottom:var(--sp-8); transition-delay:80ms"
+             data-i18n="menu.sub">
+            Ingredientes frescos, recetas que viajan. Disponible de lunes a miércoles y viernes a domingo.
+          </p>
+        </div>
+
+        <!-- Tab bar -->
+        <div id="menu-tablist"
+             class="menu__tabs"
+             role="tablist"
+             data-i18n-aria="menu.aria"
+             aria-label="Categorías del menú">
+          <button role="tab" id="tab-brunch" aria-selected="true"  aria-controls="panel-brunch" class="menu__tab menu__tab--active" data-i18n="menu.tab.brunch">Brunch</button>
+          <button role="tab" id="tab-light"  aria-selected="false" aria-controls="panel-light"  class="menu__tab" tabindex="-1" data-i18n="menu.tab.light">Light &amp; Saludable</button>
+          <button role="tab" id="tab-snacks" aria-selected="false" aria-controls="panel-snacks" class="menu__tab" tabindex="-1" data-i18n="menu.tab.snacks">Snacks</button>
+          <button role="tab" id="tab-pasta"  aria-selected="false" aria-controls="panel-pasta"  class="menu__tab" tabindex="-1" data-i18n="menu.tab.pasta">Pasta</button>
+          <button role="tab" id="tab-mains"  aria-selected="false" aria-controls="panel-mains"  class="menu__tab" tabindex="-1" data-i18n="menu.tab.mains">Platos Principales</button>
+          <button role="tab" id="tab-pizza"  aria-selected="false" aria-controls="panel-pizza"  class="menu__tab" tabindex="-1" data-i18n="menu.tab.pizza">Mini Pizza</button>
+        </div>
+
+        <!-- Panels container -->
+        <div class="menu__panels">
+
+          <!-- BRUNCH panel -->
+          <div id="panel-brunch" role="tabpanel" aria-labelledby="tab-brunch" class="menu__panel">
+            <div class="menu__grid stagger-group">
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.brunch.1.name">Ciabatta de Aguacate y Setas con Trufa Negra</span>
+                    <span class="menu-item__name-en" data-i18n="menu.brunch.1.en">Black Truffle Avocado &amp; Mushroom Ciabatta</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">11€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.brunch.2.name">Huevos Benedict con Aguacate y Panceta</span>
+                    <span class="menu-item__name-en" data-i18n="menu.brunch.2.en">Avocado &amp; Bacon Eggs Benedict</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">11.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.brunch.3.name">Tostada con Tomate Confitado y Ragú de Ternera</span>
+                    <span class="menu-item__name-en" data-i18n="menu.brunch.3.en">Confit Tomato &amp; Beef Ragú Tostada</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">11.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.brunch.4.name">Bagel con Arándanos y Queso Crema</span>
+                    <span class="menu-item__name-en" data-i18n="menu.brunch.4.en">Blueberry Cream Cheese Bagel</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">8.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.brunch.5.name">Bagel con Huevos Benedict y Ternera Especiada</span>
+                    <span class="menu-item__name-en" data-i18n="menu.brunch.5.en">Spicy Beef Eggs Benedict Bagel</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">12€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.brunch.6.name">Bagel Dúo</span>
+                    <span class="menu-item__name-en" data-i18n="menu.brunch.6.en">Duo Bagel</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">12€</span>
+              </article>
+
+            </div>
+          </div><!-- /panel-brunch -->
+
+          <!-- LIGHT & HEALTHY panel -->
+          <div id="panel-light" role="tabpanel" aria-labelledby="tab-light" class="menu__panel menu__panel--hidden">
+            <div class="menu__grid stagger-group">
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.light.1.name">Ensalada de Pollo Crujiente</span>
+                    <span class="menu-item__name-en" data-i18n="menu.light.1.en">Crispy Chicken Cutlet Salad</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">8.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.light.2.name">Ensalada con Filete de Ternera</span>
+                    <span class="menu-item__name-en" data-i18n="menu.light.2.en">Steak Salad</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">10.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.light.3.name">Ensalada Templada de Muslo de Pollo con Miel</span>
+                    <span class="menu-item__name-en" data-i18n="menu.light.3.en">Honey-Glazed Chicken Drumstick Warm Salad</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">11.5€</span>
+              </article>
+
+            </div>
+          </div><!-- /panel-light -->
+
+          <!-- SNACKS panel -->
+          <div id="panel-snacks" role="tabpanel" aria-labelledby="tab-snacks" class="menu__panel menu__panel--hidden">
+            <div class="menu__grid stagger-group">
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.snacks.1.name">Patatas Fritas</span>
+                    <span class="menu-item__name-en" data-i18n="menu.snacks.1.en">French Fries</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">4.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.snacks.2.name">Patatas Fritas con Trufa Negra</span>
+                    <span class="menu-item__name-en" data-i18n="menu.snacks.2.en">Black Truffle Fries</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">5.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.snacks.3.name">Alitas de Pollo con Miel</span>
+                    <span class="menu-item__name-en" data-i18n="menu.snacks.3.en">Honey Chicken Wings</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">6.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.snacks.4.name">Bocaditos Coreanos de Queso</span>
+                    <span class="menu-item__name-en" data-i18n="menu.snacks.4.en">Korean Cheese Balls</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">7.95€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.snacks.5.name">Combo Crujiente</span>
+                    <span class="menu-item__name-en" data-i18n="menu.snacks.5.en">Crispy Platter</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">9.8€</span>
+              </article>
+
+            </div>
+          </div><!-- /panel-snacks -->
+
+          <!-- PASTA panel -->
+          <div id="panel-pasta" role="tabpanel" aria-labelledby="tab-pasta" class="menu__panel menu__panel--hidden">
+            <div class="menu__grid stagger-group">
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.pasta.1.name">Pasta de Mariscos con Crema Picante</span>
+                    <span class="menu-item__name-en" data-i18n="menu.pasta.1.en">Spicy Cream Seafood Pasta</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">10.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.pasta.2.name">Ñoquis de Patata con Pesto de Albahaca</span>
+                    <span class="menu-item__name-en" data-i18n="menu.pasta.2.en">Potato Gnocchi with Basil Pesto</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">11.9€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.pasta.3.name">Tagliatelle con Ragú de Ternera y Albahaca</span>
+                    <span class="menu-item__name-en" data-i18n="menu.pasta.3.en">Tagliatelle with Beef Ragú and Basil</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">13.9€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.pasta.4.name">Pasta con Trufa Negra y Setas</span>
+                    <span class="menu-item__name-en" data-i18n="menu.pasta.4.en">Black Truffle &amp; Mushroom Pasta</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">13.9€</span>
+              </article>
+
+            </div>
+          </div><!-- /panel-pasta -->
+
+          <!-- MAIN DISHES panel -->
+          <div id="panel-mains" role="tabpanel" aria-labelledby="tab-mains" class="menu__panel menu__panel--hidden">
+            <div class="menu__grid stagger-group">
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.mains.1.name">Pollo Asado</span>
+                    <span class="menu-item__name-en" data-i18n="menu.mains.1.en">Roasted Chicken</span>
+                  </h3>
+                </div>
+                <div>
+                  <span class="menu-item__price">9.9€ / 18€</span>
+                  <span class="menu-item__price-note" data-i18n="menu.mains.1.note">Medio / Entero</span>
+                </div>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.mains.2.name">Arroz al Horno con Pollo al Curry</span>
+                    <span class="menu-item__name-en" data-i18n="menu.mains.2.en">Baked Curry Chicken Rice</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">11.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.mains.3.name">Hamburguesa de Ternera con Queso</span>
+                    <span class="menu-item__name-en" data-i18n="menu.mains.3.en">Beef Cheeseburger</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">12.95€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.mains.4.name">Arroz con Pollo al Curry</span>
+                    <span class="menu-item__name-en" data-i18n="menu.mains.4.en">Curry Chicken Rice</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">15.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.mains.5.name">Arroz con Chuleta de Cerdo al Curry</span>
+                    <span class="menu-item__name-en" data-i18n="menu.mains.5.en">Pork Cutlet Rice</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">15.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.mains.6.name">Arroz con Filete de Ternera y Huevo Onsen</span>
+                    <span class="menu-item__name-en" data-i18n="menu.mains.6.en">Steak Rice with Onsen Egg</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">16.5€</span>
+              </article>
+
+            </div>
+          </div><!-- /panel-mains -->
+
+          <!-- MINI PIZZA panel -->
+          <div id="panel-pizza" role="tabpanel" aria-labelledby="tab-pizza" class="menu__panel menu__panel--hidden">
+            <div class="menu__grid stagger-group">
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.pizza.1.name">Pizza de Queso</span>
+                    <span class="menu-item__name-en" data-i18n="menu.pizza.1.en">Cheese Pizza</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">3.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.pizza.2.name">Pizza de Maíz</span>
+                    <span class="menu-item__name-en" data-i18n="menu.pizza.2.en">Sweet Corn Pizza</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">4.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.pizza.3.name">Pizza de Pollo Picante</span>
+                    <span class="menu-item__name-en" data-i18n="menu.pizza.3.en">Spicy Chicken Pizza</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">5.5€</span>
+              </article>
+
+              <article class="menu-item reveal">
+                <div class="menu-item__info">
+                  <h3 class="menu-item__name">
+                    <span data-i18n="menu.pizza.4.name">Pizza Mixta</span>
+                    <span class="menu-item__name-en" data-i18n="menu.pizza.4.en">Mixed Pizza</span>
+                  </h3>
+                </div>
+                <span class="menu-item__price">6.9€</span>
+              </article>
+
+            </div>
+          </div><!-- /panel-pizza -->
+
+        </div><!-- /.menu__panels -->
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────────────
+         DRINKS
+    ──────────────────────────────────────── -->
+    <section id="drinks" class="section" aria-labelledby="drinks-heading">
+      <div class="container">
+
+        <div class="drinks__header">
+          <span class="section-label reveal" data-i18n="drinks.label">Nuestras Bebidas</span>
+          <h2 id="drinks-heading" class="reveal--heading" data-i18n="drinks.heading">Tés, Lattes &amp; Bubble Tea</h2>
+          <p class="section__desc reveal" style="transition-delay:80ms"
+             data-i18n="drinks.sub">
+            Desde el café de siempre hasta tés de temporada y bubble teas artesanales. Hay uno para ti.
+          </p>
+        </div>
+
+        <!-- Drinks tab bar -->
+        <div id="drinks-tablist"
+             class="drinks__tabs"
+             role="tablist"
+             data-i18n-aria="drinks.aria"
+             aria-label="Categorías de bebidas">
+          <button role="tab" id="tab-lattes" aria-selected="true"  aria-controls="panel-lattes" class="drinks__tab drinks__tab--active" data-i18n="drinks.tab.lattes">Lattes Especiales</button>
+          <button role="tab" id="tab-top"    aria-selected="false" aria-controls="panel-top"    class="drinks__tab" tabindex="-1" data-i18n="drinks.tab.top">Bebidas Top</button>
+          <button role="tab" id="tab-bubble" aria-selected="false" aria-controls="panel-bubble" class="drinks__tab" tabindex="-1" data-i18n="drinks.tab.bubble">Bubble Tea</button>
+          <button role="tab" id="tab-fruit"  aria-selected="false" aria-controls="panel-fruit"  class="drinks__tab" tabindex="-1" data-i18n="drinks.tab.fruit">Tés con Frutas</button>
+        </div>
+
+        <div class="drinks__panels">
+
+          <!-- LATTES panel -->
+          <div id="panel-lattes" role="tabpanel" aria-labelledby="tab-lattes" class="drinks__panel">
+            <div class="drinks__grid stagger-group">
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name">
+                  <span data-i18n="drinks.latte.1.name">Café Vienés</span>
+                  <span class="drinks__new-badge" data-i18n="drinks.new">NUEVO</span>
+                </h3>
+                <span class="drink-item__price">4€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name">
+                  <span data-i18n="drinks.latte.2.name">Latte de Pistacho</span>
+                  <span class="drinks__new-badge" data-i18n="drinks.new">NUEVO</span>
+                </h3>
+                <span class="drink-item__price">5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name">
+                  <span data-i18n="drinks.latte.3.name">Latte de Maíz</span>
+                  <span class="drinks__new-badge" data-i18n="drinks.new">NUEVO</span>
+                </h3>
+                <span class="drink-item__price">5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name">
+                  <span data-i18n="drinks.latte.4.name">Latte Rosa</span>
+                  <span class="drinks__new-badge" data-i18n="drinks.new">NUEVO</span>
+                </h3>
+                <span class="drink-item__price">5€</span>
+              </article>
+
+            </div>
+          </div><!-- /panel-lattes -->
+
+          <!-- TOP DRINKS panel -->
+          <div id="panel-top" role="tabpanel" aria-labelledby="tab-top" class="drinks__panel drinks__panel--hidden">
+            <div class="drinks__grid stagger-group">
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.top.1.name">Latte de Matcha y Fresa</h3>
+                <span class="drink-item__price">5.5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.top.2.name">Latte de Menta</h3>
+                <span class="drink-item__price">4.5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.top.3.name">Té Rojo con Leche y Tapioca</h3>
+                <span class="drink-item__price">5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.top.4.name">Jazmín con Leche y Tapioca</h3>
+                <span class="drink-item__price">5.5€</span>
+              </article>
+
+            </div>
+          </div><!-- /panel-top -->
+
+          <!-- BUBBLE TEA panel -->
+          <div id="panel-bubble" role="tabpanel" aria-labelledby="tab-bubble" class="drinks__panel drinks__panel--hidden">
+            <div class="drinks__grid stagger-group">
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.bubble.1.name">Tapioca Milk Tea</h3>
+                <p class="drink-item__sub" data-i18n="drinks.bubble.1.sub">Té con leche y tapioca</p>
+                <span class="drink-item__price">5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.bubble.2.name">Jasmine Milk Green Tea</h3>
+                <p class="drink-item__sub" data-i18n="drinks.bubble.2.sub">Té verde de jazmín con leche</p>
+                <span class="drink-item__price">5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.bubble.3.name">Lychee Milk Green Tea</h3>
+                <p class="drink-item__sub" data-i18n="drinks.bubble.3.sub">Té verde de lichi con leche</p>
+                <span class="drink-item__price">5.5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.bubble.4.name">Oolong Milk Tea with Whipped Cream</h3>
+                <p class="drink-item__sub" data-i18n="drinks.bubble.4.sub">Té oolong con nata montada</p>
+                <span class="drink-item__price">5.5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.bubble.5.name">Mint Jasmine Milk Tea</h3>
+                <p class="drink-item__sub" data-i18n="drinks.bubble.5.sub">Té de menta y jazmín con leche</p>
+                <span class="drink-item__price">5.5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.bubble.6.name">Taro Cream Milk Tea</h3>
+                <p class="drink-item__sub" data-i18n="drinks.bubble.6.sub">Té con leche y crema de taro</p>
+                <span class="drink-item__price">6€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.bubble.7.name">Mochi Crème Brûlée Milk Tea</h3>
+                <p class="drink-item__sub" data-i18n="drinks.bubble.7.sub">Té con mochi y crema brûlée</p>
+                <span class="drink-item__price">7€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.bubble.8.name">Grass Jelly Milk Tea</h3>
+                <p class="drink-item__sub" data-i18n="drinks.bubble.8.sub">Té con gelatina de hierbas</p>
+                <span class="drink-item__price">7€</span>
+              </article>
+
+            </div>
+          </div><!-- /panel-bubble -->
+
+          <!-- FRUIT TEAS panel -->
+          <div id="panel-fruit" role="tabpanel" aria-labelledby="tab-fruit" class="drinks__panel drinks__panel--hidden">
+            <div class="drinks__grid stagger-group">
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.fruit.1.name">Té Verde de Jazmín con Limón</h3>
+                <span class="drink-item__price">6€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.fruit.2.name">Té Verde de Jazmín con Pomelo</h3>
+                <span class="drink-item__price">5.5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.fruit.3.name">Té Verde de Jazmín con Limón y Fresa</h3>
+                <span class="drink-item__price">6.5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.fruit.4.name">Té Verde con Osmanthus y Limón</h3>
+                <span class="drink-item__price">6.5€</span>
+              </article>
+
+              <article class="drink-item reveal">
+                <h3 class="drink-item__name" data-i18n="drinks.fruit.5.name">Té Verde con Piña Maracuyá</h3>
+                <span class="drink-item__price">6.5€</span>
+              </article>
+
+            </div>
+          </div><!-- /panel-fruit -->
+
+        </div><!-- /.drinks__panels -->
+
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────────────
+         DESSERTS / KAKIGORI
+    ──────────────────────────────────────── -->
+    <section id="desserts" class="section" aria-labelledby="desserts-heading">
+      <div class="container">
+
+        <div class="desserts__intro">
+          <span class="section-label reveal" data-i18n="desserts.label">Dulces &amp; Kakigori</span>
+          <h2 id="desserts-heading" class="reveal--heading" data-i18n="desserts.heading">El Rincón Dulce</h2>
+          <p class="reveal" style="transition-delay:80ms" data-i18n="desserts.sub">
+            De los postres asiáticos que te cambian la vida al kakigori japonés que no sabías que necesitabas.
+          </p>
+        </div>
+
+        <!-- Dessert photo grid -->
+        <div class="desserts__grid stagger-group">
+          <div class="dessert-card reveal"><img src="images/dessert1.jpg"  alt="Postres asiáticos en Pan &amp; Más" loading="lazy" decoding="async" width="600" height="400"></div>
+          <div class="dessert-card reveal"><img src="images/dessert3.jpg"  alt="Dulces artesanales de Pan &amp; Más" loading="lazy" decoding="async" width="600" height="400"></div>
+          <div class="dessert-card reveal"><img src="images/dessert4.jpg"  alt="Repostería asiática en Barcelona" loading="lazy" decoding="async" width="600" height="400"></div>
+          <div class="dessert-card reveal"><img src="images/dessert5.jpg"  alt="Postres de la carta de Pan &amp; Más" loading="lazy" decoding="async" width="600" height="400"></div>
+          <div class="dessert-card reveal"><img src="images/dessert6.jpg"  alt="Bocados dulces en Pan &amp; Más" loading="lazy" decoding="async" width="600" height="400"></div>
+          <div class="dessert-card reveal"><img src="images/dessert7.jpg"  alt="Rincón dulce de Pan &amp; Más" loading="lazy" decoding="async" width="600" height="400"></div>
+
+          <div class="dessert-card reveal"><img src="images/dessert11.png" alt="Postre especial de Pan &amp; Más" loading="lazy" decoding="async" width="600" height="400"></div>
+          <div class="dessert-card reveal"><img src="images/dessert.jpg"    alt="Plato dulce de autor" loading="lazy" decoding="async" width="600" height="400"></div>
+          <div class="dessert-card reveal"><img src="images/dessert9.jpg"    alt="Bagel artesanal de Pan &amp; Más" loading="lazy" decoding="async" width="600" height="400"></div>
+        </div><!-- /.desserts__grid -->
+
+        <!-- Kakigori highlight -->
+        <div class="kakigori__highlight reveal">
+          <div class="kakigori__text">
+            <h3 data-i18n="kakigori.title">Kakigori — Hielo Raspado Japonés</h3>
+            <p data-i18n="kakigori.desc">
+              El kakigori es el postre del verano japonés: hielo raspado finísimo, siropes naturales y toppings sorprendentes. En Pan &amp; Más lo hacemos con ingredientes de verdad y combinaciones que no encontrarás en ningún otro sitio de Barcelona.
+            </p>
+          </div>
+          <div class="kakigori__image">
+            <picture>
+              <img src="images/dessert10.jpg"
+                   alt="Kakigori — hielo raspado japonés en Pan &amp; Más Barcelona"
+                   loading="lazy"
+                   decoding="async"
+                   width="600"
+                   height="300"
+>
+            </picture>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────────────
+         GALLERY
+    ──────────────────────────────────────── -->
+    <section id="gallery" class="section section--alt" aria-labelledby="gallery-heading">
+      <div class="container">
+
+        <header class="gallery__header">
+          <div>
+            <span class="section-label reveal" data-i18n="gallery.label">Momentos</span>
+            <h2 id="gallery-heading" class="reveal--heading" data-i18n="gallery.heading">El Ambiente</h2>
+          </div>
+          <a href="https://www.instagram.com/panymasbarcelona"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn--secondary reveal"
+             data-i18n="gallery.ig"
+             data-i18n-aria="gallery.ig.aria"
+             aria-label="Síguenos en Instagram @panymasbarcelona">
+            @panymasbarcelona
+          </a>
+        </header>
+
+        <div class="gallery__grid stagger-group">
+
+          <div class="gallery-item reveal">
+            <picture>
+              <img src="images/food1.jpg"
+                   alt="Brunch en Pan &amp; Más — platos frescos y creativos"
+                   loading="lazy"
+                   decoding="async"
+                   width="600"
+                   height="600">
+            </picture>
+          </div>
+
+          <div class="gallery-item reveal">
+            <picture>
+              <img src="images/dessert9.jpg"
+                   alt="Pasta artesanal en Pan &amp; Más Barcelona"
+                   loading="lazy"
+                   decoding="async"
+                   width="400"
+                   height="400">
+            </picture>
+          </div>
+
+          <div class="gallery-item reveal">
+            <picture>
+              <img src="images/interior.jpg"
+                   alt="Plato de la carta en Pan &amp; Más"
+                   loading="lazy"
+                   decoding="async"
+                   width="400"
+                   height="400">
+            </picture>
+          </div>
+
+          <div class="gallery-item reveal">
+            <picture>
+              <img src="images/food5.jpg"
+                   alt="Fusión español-asiática en el plato"
+                   loading="lazy"
+                   decoding="async"
+                   width="400"
+                   height="400">
+            </picture>
+          </div>
+
+          <div class="gallery-item reveal">
+            <picture>
+              <img src="images/food6.jpg"
+                   alt="Brunch de autor en Gran Via, Barcelona"
+                   loading="lazy"
+                   decoding="async"
+                   width="400"
+                   height="400">
+            </picture>
+          </div>
+
+          <div class="gallery-item reveal">
+            <picture>
+              <img src="images/food8.jpg"
+                   alt="Recetas con ingredientes frescos en Pan &amp; Más"
+                   loading="lazy"
+                   decoding="async"
+                   width="400"
+                   height="400">
+            </picture>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────────────
+         REVIEWS
+    ──────────────────────────────────────── -->
+    <section id="reviews" class="section" aria-labelledby="reviews-heading">
+      <div class="container">
+
+        <header class="reviews__header">
+          <h2 id="reviews-heading" class="reveal--heading" data-i18n="reviews.heading">Lo que dicen nuestros clientes</h2>
+        </header>
+
+        <div class="reviews__grid stagger-group">
+
+          <article class="review-card reveal">
+            <div class="review-card__top">
+              <div class="review-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <span class="review-card__source">Google</span>
+            </div>
+            <blockquote class="review-card__text" data-i18n="reviews.1.text">
+              Porción perfecta, carne muy bien cocinada y gran salsa. Ambiente tranquilo y acogedor. El precio también es muy bueno.
+            </blockquote>
+            <div class="review-card__footer">
+              <span class="review-card__name" data-i18n="reviews.1.name">Andrej Ch</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal" style="transition-delay:60ms">
+            <div class="review-card__top">
+              <div class="review-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <span class="review-card__source">Google</span>
+            </div>
+            <blockquote class="review-card__text" data-i18n="reviews.2.text">
+              Nos alojamos en el hotel de al lado y encontramos este lugar muy amigable. Disfrutamos de nuestros cafés y almuerzos diarios aquí, el ambiente es genial. Lo recomiendo totalmente a locales y viajeros.
+            </blockquote>
+            <div class="review-card__footer">
+              <span class="review-card__name" data-i18n="reviews.2.name">Maria Mosquera</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal" style="transition-delay:120ms">
+            <div class="review-card__top">
+              <div class="review-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <span class="review-card__source">Google</span>
+            </div>
+            <blockquote class="review-card__text" data-i18n="reviews.3.text">
+              Nos alojamos al lado de Pan y Más y hemos desayunado y almorzado aquí. ¡El servicio es excelente! ¡La comida es increíble! Les doy un 5 sobre 5. ❤️
+            </blockquote>
+            <div class="review-card__footer">
+              <span class="review-card__name" data-i18n="reviews.3.name">Mario Mosquera</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal" style="transition-delay:180ms">
+            <div class="review-card__top">
+              <div class="review-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <span class="review-card__source">Google</span>
+            </div>
+            <blockquote class="review-card__text" data-i18n="reviews.4.text">
+              La comida estaba buenísima, intento visitarlos cada vez que vengo a Barcelona. Recomiendo su latte de matcha con fresa 🩷
+            </blockquote>
+            <div class="review-card__footer">
+              <span class="review-card__name" data-i18n="reviews.4.name">Sandra Pajares</span>
+            </div>
+          </article>
+
+        </div><!-- /.reviews__grid -->
+
+        <div class="reviews__cta reveal">
+          <a href="https://www.google.com/maps/place/PAN%26M%C3%81S/@41.3908471,2.1705071,19z/data=!4m16!1m7!3m6!1s0x12a4a33846dea1b3:0xe054b763f6e0dd45!2zUEFOJk3DgVM!8m2!3d41.3907359!4d2.1706183!16s%2Fg%2F11z0pkkngg!3m7!1s0x12a4a33846dea1b3:0xe054b763f6e0dd45!8m2!3d41.3907359!4d2.1706183!9m1!1b1!16s%2Fg%2F11z0pkkngg?authuser=0&entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn--outline"
+             data-i18n="reviews.cta">Ver en Google</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────────────
+         FIND US
+    ──────────────────────────────────────── -->
+    <section id="find-us" class="section" aria-labelledby="findus-heading">
+      <div class="container">
+
+        <div class="find-us__grid">
+
+          <!-- LEFT: info + WhatsApp -->
+          <div>
+            <span class="section-label reveal" data-i18n="findus.label">Encuéntranos</span>
+            <h2 id="findus-heading" class="reveal--heading" data-i18n="findus.heading">Ven a Vernos</h2>
+
+            <address class="find-us__address reveal" style="transition-delay:80ms">
+              <strong data-i18n="findus.address.title">Pan &amp; Más</strong>
+              <span data-i18n="findus.address.street">Gran Via de les Corts Catalanes, 654</span><br>
+              <span data-i18n="findus.address.city">Barcelona, 08010</span>
+            </address>
+
+            <span class="hours__label reveal" style="transition-delay:120ms" data-i18n="findus.hours.label">Horario</span>
+            <dl class="hours__list reveal" style="transition-delay:160ms">
+              <dt data-i18n="findus.hours.monwed">Lun – Mié</dt>
+              <dd data-i18n="findus.hours.time">08:00 – 22:00</dd>
+
+              <dt data-i18n="findus.hours.thu">Jueves</dt>
+              <dd class="closed" data-i18n="findus.hours.closed">Cerrado</dd>
+
+              <dt data-i18n="findus.hours.frisun">Vie – Dom</dt>
+              <dd data-i18n="findus.hours.time">08:00 – 22:00</dd>
+            </dl>
+
+            <!-- WhatsApp CTA card -->
+            <div class="wa-card reveal" style="transition-delay:200ms">
+              <p class="wa-card__title" data-i18n="findus.wa.title">¿Vamos a por el brunch?</p>
+              <p class="wa-card__sub" data-i18n="findus.wa.sub">
+                Reserva por WhatsApp y te aseguramos mesa. Fácil, rápido, sin formularios.
+              </p>
+              <a href="#"
+                 class="btn btn--wa"
+                 data-wa-link
+                 data-phone="+34600000000"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 data-i18n="findus.wa.cta">
+                Reservar por WhatsApp
+              </a>
+            </div>
+
+            <!-- Instagram -->
+            <div class="find-us__social reveal" style="transition-delay:240ms">
+              <p class="hours__label" data-i18n="findus.social.label">Síguenos</p>
+              <a href="https://www.instagram.com/panymasbarcelona"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 data-i18n="findus.social.ig">
+                <!-- Instagram icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                @panymasbarcelona en Instagram
+              </a>
+            </div>
+          </div>
+
+          <!-- RIGHT: map -->
+          <div class="reveal--scale" style="transition-delay:100ms">
+            <div class="find-us__map-wrap">
+              <!--
+                MAPS: Replace src with embed URL from Google Maps:
+                1. Go to maps.google.com → find the business
+                2. Share → Embed a map → Copy HTML
+                3. Paste only the src="..." URL below
+              -->
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2993.0!2d2.1706183!3d41.3907359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4a33846dea1b3%3A0xe054b763f6e0dd45!2sPAN%26M%C3%81S!5e0!3m2!1sen!2ses!4v1234567890"
+                width="600"
+                height="450"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Ubicación de Pan &amp; Más — Gran Via de les Corts Catalanes, 654, Barcelona">
+              </iframe>
+            </div>
+            <a href="https://www.google.com/maps/place/PAN%26M%C3%81S/@41.3908471,2.1705071,19z/data=!4m14!1m7!3m6!1s0x12a4a33846dea1b3:0xe054b763f6e0dd45!2zUEFOJk3DgVM!8m2!3d41.3907359!4d2.1706183!16s%2Fg%2F11z0pkkngg!3m5!1s0x12a4a33846dea1b3:0xe054b763f6e0dd45!8m2!3d41.3907359!4d2.1706183!16s%2Fg%2F11z0pkkngg?authuser=0&entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="find-us__map-link reveal"
+               style="transition-delay:140ms"
+               data-i18n="findus.map.link">
+              Abrir en Google Maps
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+
+        </div><!-- /.find-us__grid -->
+      </div>
+    </section>
+
+  </main><!-- /#main -->
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer aria-label="Pie de página">
+    <div class="container">
+
+      <div class="footer__hero">
+        <p class="footer__brand-name">Pan &amp; Más</p>
+        <p class="footer__tagline">Brunch · Bakery · Coffee · Barcelona</p>
+        <nav class="footer__nav" aria-label="Navegación del pie de página">
+          <a href="#about"   data-i18n="nav.about">Nosotros</a>
+          <span aria-hidden="true">·</span>
+          <a href="#menu"    data-i18n="nav.menu">Menú</a>
+          <span aria-hidden="true">·</span>
+          <a href="#drinks"  data-i18n="nav.drinks">Bebidas</a>
+          <span aria-hidden="true">·</span>
+          <a href="#gallery" data-i18n="nav.gallery">Galería</a>
+          <span aria-hidden="true">·</span>
+          <a href="#find-us" data-i18n="nav.findus">Encuéntranos</a>
+          <span aria-hidden="true">·</span>
+          <a href="privacy.html" data-i18n="footer.privacy">Política de Privacidad</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy" data-i18n="footer.copy">
+          &copy; 2025 Pan &amp; Más Barcelona. Todos los derechos reservados.
+        </p>
+        <div class="footer__lang" aria-label="Cambiar idioma">
+          <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
+          <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════
+       FLOATING BUTTONS
+  ══════════════════════════════════════════════ -->
+
+  <!-- Back to top -->
+  <button id="back-to-top"
+          class="back-to-top"
+          data-i18n-aria="back.top.aria"
+          aria-label="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- WhatsApp floating button -->
+  <a id="whatsapp-btn"
+     href="#"
+     class="whatsapp-btn"
+     data-wa-link
+     data-phone="+34600000000"
+     target="_blank"
+     rel="noopener noreferrer"
+     data-i18n-aria="whatsapp.aria"
+     aria-label="Reservar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ══════════════════════════════════════════════
+       COOKIE CONSENT BANNER (GDPR)
+  ══════════════════════════════════════════════ -->
+  <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
+    <div class="container cookie-banner__inner">
+      <div class="cookie-banner__text">
+        <p data-i18n="cookie.desc">
+          Usamos cookies para analizar el tráfico y mejorar tu experiencia. Requerido por el RGPD.
+        </p>
+        <p>
+          <a href="privacy.html" data-i18n="footer.privacy" class="cookie-banner__link">Política de Privacidad</a>
+        </p>
+      </div>
+      <div class="cookie-banner__actions">
+        <button id="cookie-necessary" class="btn btn--secondary btn--sm" data-i18n="cookie.necessary">
+          Solo necesarias
+        </button>
+        <button id="cookie-accept" class="btn btn--primary btn--sm" data-i18n="cookie.accept">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCRIPTS (deferred)
+  ══════════════════════════════════════════════ -->
+  <script src="js/lenis.min.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+</body>
+</html>

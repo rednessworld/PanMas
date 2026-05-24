@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pan &amp; Más Barcelona | Artisan Brunch</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#9a442d",
+                        "espresso-dark": "#322514",
+                        "secondary": "#386753",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#002115",
+                        "surface-variant": "#e5e2dc",
+                        "tertiary-container": "#a7937c",
+                        "on-secondary-container": "#3d6c57",
+                        "on-secondary-fixed-variant": "#1f4f3c",
+                        "secondary-fixed": "#bbeed4",
+                        "on-tertiary-container": "#3a2c1b",
+                        "primary-fixed": "#ffdbd2",
+                        "on-primary-container": "#5b1604",
+                        "tertiary": "#6d5c47",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1c1c18",
+                        "tertiary-fixed-dim": "#d9c3aa",
+                        "surface-container-low": "#f6f3ed",
+                        "on-surface": "#1c1c18",
+                        "outline": "#88726d",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f3f0ea",
+                        "inverse-surface": "#31312d",
+                        "background": "#fcf9f3",
+                        "on-primary-fixed": "#3c0800",
+                        "sage-green": "#81B29A",
+                        "surface-dim": "#dcdad4",
+                        "on-tertiary-fixed": "#251909",
+                        "surface-container-highest": "#e5e2dc",
+                        "primary-container": "#e07a5f",
+                        "inverse-primary": "#ffb4a1",
+                        "surface": "#fcf9f3",
+                        "surface-bright": "#fcf9f3",
+                        "warm-cream": "#F9F6F0",
+                        "surface-tint": "#9a442d",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#ffb4a1",
+                        "secondary-container": "#b8ebd1",
+                        "soft-terracotta": "#E07A5F",
+                        "secondary-fixed-dim": "#9fd1b8",
+                        "outline-variant": "#dbc1ba",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#7c2e19",
+                        "tertiary-fixed": "#f7dfc4",
+                        "surface-container": "#f0eee8",
+                        "surface-container-high": "#ebe8e2",
+                        "on-tertiary-fixed-variant": "#544431",
+                        "on-surface-variant": "#55423e",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "80px",
+                        "max-width": "1280px",
+                        "unit": "8px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Montserrat"],
+                        "headline-sm": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-xl-mobile": ["Playfair Display"],
+                        "body-md": ["Montserrat"],
+                        "body-lg": ["Montserrat"],
+                        "headline-xl": ["Playfair Display"],
+                        "body-sm": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-xl-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.warm-cream'); color: theme('colors.espresso-dark'); }
+        .dotted-leader {
+            border-bottom: 2px dotted theme('colors.espresso-dark');
+            opacity: 0.3;
+            flex-grow: 1;
+            margin: 0 16px;
+            position: relative;
+            top: -6px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar (Shared Component) -->
+<nav class="w-full top-0 sticky bg-warm-cream/90 dark:bg-espresso-dark/90 backdrop-blur-md z-50">
+<div class="max-w-max-width mx-auto flex justify-between items-center px-margin-desktop h-20">
+<a class="font-headline-md text-headline-md text-espresso-dark dark:text-warm-cream hover:text-primary transition-colors duration-300" href="#">
+                Pan &amp; Más Barcelona
+            </a>
+<div class="hidden md:flex gap-8">
+<a class="font-body-md text-body-md uppercase tracking-wider text-primary dark:text-primary-fixed-dim border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-300 opacity-80" href="#about">About</a>
+<a class="font-body-md text-body-md uppercase tracking-wider text-espresso-dark dark:text-surface-variant hover:text-primary transition-colors duration-300" href="#menu">Menu</a>
+<a class="font-body-md text-body-md uppercase tracking-wider text-espresso-dark dark:text-surface-variant hover:text-primary transition-colors duration-300" href="#gallery">Gallery</a>
+<a class="font-body-md text-body-md uppercase tracking-wider text-espresso-dark dark:text-surface-variant hover:text-primary transition-colors duration-300" href="#find-us">Find Us</a>
+</div>
+<a class="hidden md:inline-flex bg-soft-terracotta text-white font-label-caps text-label-caps px-6 py-3 rounded hover:border-espresso-dark border border-transparent transition-all shadow-sm hover:shadow-md" href="#menu">
+                Order Online
+            </a>
+</div>
+</nav>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="max-w-max-width mx-auto px-margin-desktop py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8 pr-0 lg:pr-12">
+<h1 class="font-headline-xl text-headline-xl text-espresso-dark">
+                    Your Daily Brunch Ritual in Barcelona
+                </h1>
+<p class="font-body-lg text-body-lg text-espresso-dark/80">
+                    Artisanal sourdough baked fresh every morning, paired with meticulously sourced specialty coffee. Experience the warmth of Mediterranean craftsmanship in every bite.
+                </p>
+<div class="pt-4">
+<a class="inline-block bg-soft-terracotta text-white font-label-caps text-label-caps px-8 py-4 rounded hover:border-espresso-dark border border-transparent transition-all shadow-md hover:shadow-lg" href="#menu">
+                        View Menu
+                    </a>
+</div>
+</div>
+<div class="relative h-[600px] w-full rounded-xl overflow-hidden shadow-lg">
+<img alt="Brunch spread with fresh sourdough, poached eggs, and specialty coffee in a warm, sunlit setting." class="absolute inset-0 w-full h-full object-cover" data-alt="A high-quality editorial photograph of a bountiful brunch spread on a textured wooden table. The scene features freshly baked artisan sourdough bread, perfectly poached eggs, and a ceramic cup of specialty coffee with intricate latte art. The lighting is warm and natural, evoking a sun-drenched Mediterranean morning. The color palette emphasizes warm almond tones, earthy terracotta, and deep espresso browns, aligning with a cozy, handcrafted cafe aesthetic. Soft shadows highlight the natural textures of the food and table setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtdzDmbE4wwsWhndYqhkJB3oH-_wREh2hwVygZNtg-N5fdq-fqtEGPyS_BtGMr8fgJkdN3l-SbC0-rtTeNVlE815Y4OFPSbok6N99toBAQjYugJCupPwMM7C0B5D_jslBZy4y3tw4SNYPWr1DZsauyKjFesG6IcUOYgPbOGXJOlBt2kIgA930XZnLlmC5SkP7P68pvPXD4NLBjz22nzusDR6tvDvhqQNPYUTz1MUZfusJYcVX_Zd-t0AXmEWWATYaqpf6_bnjkCYI"/>
+</div>
+</section>
+<!-- Menu Section (Simplified for length) -->
+<section class="max-w-max-width mx-auto px-margin-desktop py-24" id="menu">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-espresso-dark mb-4">Artisan Menu</h2>
+<p class="font-body-md text-body-md text-espresso-dark/70 max-w-2xl mx-auto">Crafted daily using locally sourced ingredients and time-honored techniques.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24">
+<!-- Savory -->
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-8 border-b pb-2 border-outline-variant">Savory Plates</h3>
+<ul class="space-y-6">
+<li class="flex items-end">
+<span class="font-headline-sm text-headline-sm text-espresso-dark">Avocado Toast</span>
+<div class="dotted-leader"></div>
+<span class="font-body-md text-body-md text-espresso-dark">€12</span>
+</li>
+<li class="flex items-end">
+<span class="font-headline-sm text-headline-sm text-espresso-dark">Shakshuka <span class="inline-block ml-2 align-middle bg-sage-green text-espresso-dark font-label-caps text-label-caps px-3 py-1 rounded-full">Must Try</span></span>
+<div class="dotted-leader"></div>
+<span class="font-body-md text-body-md text-espresso-dark">€14</span>
+</li>
+</ul>
+</div>
+<!-- Sweet -->
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-8 border-b pb-2 border-outline-variant">Pastries &amp; Sweets</h3>
+<ul class="space-y-6">
+<li class="flex items-end">
+<span class="font-headline-sm text-headline-sm text-espresso-dark">Almond Croissant</span>
+<div class="dotted-leader"></div>
+<span class="font-body-md text-body-md text-espresso-dark">€4.5</span>
+</li>
+<li class="flex items-end">
+<span class="font-headline-sm text-headline-sm text-espresso-dark">Basque Cheesecake</span>
+<div class="dotted-leader"></div>
+<span class="font-body-md text-body-md text-espresso-dark">€6.5</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-espresso-dark dark:bg-black w-full py-16">
+<div class="max-w-max-width mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div>
+<p class="font-headline-sm text-headline-sm text-warm-cream mb-4">Pan &amp; Más Barcelona</p>
+<p class="font-body-sm text-body-sm text-warm-cream dark:text-surface-variant">© 2024 Pan &amp; Más Barcelona. Crafted with Mediterranean soul.</p>
+</div>
+<div class="md:col-span-2 flex justify-end gap-8">
+<a class="font-body-sm text-body-sm text-surface-variant hover:text-warm-cream transition-opacity hover:underline" href="#">Instagram</a>
+<a class="font-body-sm text-body-sm text-surface-variant hover:text-warm-cream transition-opacity hover:underline" href="#">Facebook</a>
+<a class="font-body-sm text-body-sm text-surface-variant hover:text-warm-cream transition-opacity hover:underline" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-surface-variant hover:text-warm-cream transition-opacity hover:underline" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>

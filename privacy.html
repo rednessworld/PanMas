@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Pan & Más</title>
+  <meta name="description" content="Política de privacidad y cookies de Pan &amp; Más, Barcelona." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://panmasbarcelona.vercel.app/privacy" />
+
+  <!-- Fonts preload -->
+  <link rel="preload" as="font" type="font/woff2"
+        href="fonts/playfair-display-700.woff2" crossorigin="anonymous" />
+  <link rel="preload" as="font" type="font/woff2"
+        href="fonts/dm-sans-400.woff2" crossorigin="anonymous" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --cream:         #fcf9f3;
+      --cream-low:     #f6f3ed;
+      --terracotta:    #9a442d;
+      --terracotta-lt: #e07a5f;
+      --espresso:      #322514;
+      --text-body:     #1c1c18;
+      --outline:       #dbc1ba;
+      --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-card:   0 4px 20px rgba(50,37,20,0.07);
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    /* ── Font-face ── */
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('fonts/playfair-display-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('fonts/playfair-display-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'DM Sans';
+      src: url('fonts/dm-sans-400.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'DM Sans';
+      src: url('fonts/dm-sans-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--text-body);
+      font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* ── Skip nav ── */
+    .skip-nav {
+      position: fixed;
+      top: 0; left: 0;
+      background: var(--terracotta);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0 0 0.5rem 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 9999;
+      transform: translateY(-120%);
+      transition: transform 0.2s var(--ease-out);
+    }
+    .skip-nav:focus { transform: translateY(0.75rem); }
+
+    /* ── Header ── */
+    .site-header {
+      background: var(--cream);
+      border-bottom: 1px solid var(--outline);
+      padding: 1.25rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .site-header__inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .site-header__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--espresso);
+    }
+    .site-header__logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 0.375rem;
+    }
+    .site-header__name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+    .site-header__back {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--terracotta);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    .site-header__back:hover { color: var(--terracotta-lt); }
+
+    /* ── Main ── */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 6rem;
+    }
+
+    /* ── Hero strip ── */
+    .policy-hero {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--outline);
+    }
+    .policy-hero__overline {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.75rem;
+    }
+    .policy-hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--espresso);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .policy-hero__meta {
+      font-size: 0.875rem;
+      color: var(--text-body);
+      opacity: 0.6;
+    }
+
+    /* ── Prose ── */
+    .prose h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+    .prose h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .prose p {
+      margin-bottom: 1rem;
+      color: var(--text-body);
+    }
+    .prose ul, .prose ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .prose li {
+      margin-bottom: 0.375rem;
+      color: var(--text-body);
+    }
+    .prose a {
+      color: var(--terracotta);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .prose a:hover { color: var(--terracotta-lt); }
+    .prose strong { font-weight: 600; color: var(--espresso); }
+
+    /* ── Cookie table ── */
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.875rem;
+    }
+    .cookie-table th {
+      background: var(--cream-low);
+      color: var(--espresso);
+      font-weight: 600;
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border-bottom: 2px solid var(--outline);
+    }
+    .cookie-table td {
+      padding: 0.625rem 0.75rem;
+      border-bottom: 1px solid var(--outline);
+      vertical-align: top;
+    }
+    .cookie-table tr:last-child td { border-bottom: none; }
+
+    /* ── Contact box ── */
+    .contact-box {
+      background: var(--cream-low);
+      border: 1px solid var(--outline);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin-top: 2.5rem;
+      box-shadow: var(--shadow-card);
+    }
+    .contact-box p { margin-bottom: 0.5rem; }
+    .contact-box p:last-child { margin-bottom: 0; }
+
+    /* ── Footer ── */
+    .site-footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.8125rem;
+      color: var(--text-body);
+      opacity: 0.5;
+      border-top: 1px solid var(--outline);
+    }
+
+    @media (max-width: 600px) {
+      main { padding: 2.5rem 1.25rem 5rem; }
+      .cookie-table { font-size: 0.8125rem; }
+      .cookie-table th, .cookie-table td { padding: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-nav" href="#main">Saltar al contenido</a>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a href="/" class="site-header__brand" aria-label="Pan &amp; Más — Inicio">
+        <img src="images/Logo.webp"
+             onerror="this.src='images/logo.png'"
+             alt="" class="site-header__logo"
+             width="40" height="40" />
+        <span class="site-header__name">Pan &amp; Más</span>
+      </a>
+      <a href="/" class="site-header__back" aria-label="Volver al inicio">← Volver</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="policy-hero">
+      <span class="policy-hero__overline">Legal</span>
+      <h1>Política de Privacidad y Cookies</h1>
+      <p class="policy-hero__meta">Última actualización: mayo de 2026</p>
+    </div>
+
+    <div class="prose">
+
+      <h2>1. Responsable del tratamiento</h2>
+      <p>El responsable del tratamiento de los datos personales recabados a través de este sitio web es:</p>
+      <ul>
+        <li><strong>Denominación:</strong> Pan &amp; Más</li>
+        <li><strong>Dirección:</strong> Gran Via de les Corts Catalanes, 654, 08010 Barcelona</li>
+        <li><strong>Email de contacto:</strong> <a href="mailto:hola@panmasbarcelona.com">hola@panmasbarcelona.com</a></li>
+        <li><strong>Instagram:</strong> <a href="https://instagram.com/panymasbarcelona" target="_blank" rel="noopener noreferrer">@panymasbarcelona</a></li>
+      </ul>
+
+      <h2>2. Qué datos recabamos</h2>
+      <p>Este sitio web es de tipo <strong>informativo y de presencia</strong>. No dispone de formularios de registro, tienda online ni área privada de usuarios. Los datos que podemos tratar son:</p>
+      <ul>
+        <li><strong>Datos de navegación:</strong> dirección IP, tipo de navegador, páginas visitadas, duración de la visita. Se obtienen de forma anónima o seudonimizada mediante cookies analíticas (solo si das tu consentimiento).</li>
+        <li><strong>Comunicaciones voluntarias:</strong> si nos escribes por WhatsApp o correo electrónico, trataremos los datos que nos facilites exclusivamente para responder a tu consulta.</li>
+      </ul>
+
+      <h2>3. Finalidad y base jurídica</h2>
+      <table class="cookie-table" role="table" aria-label="Tabla de finalidades y bases jurídicas">
+        <thead>
+          <tr>
+            <th scope="col">Finalidad</th>
+            <th scope="col">Base jurídica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Analítica web (Google Analytics 4)</td>
+            <td>Consentimiento — art. 6.1.a RGPD</td>
+          </tr>
+          <tr>
+            <td>Cookies técnicas esenciales (sesión)</td>
+            <td>Interés legítimo — art. 6.1.f RGPD / LSSI art. 22.2</td>
+          </tr>
+          <tr>
+            <td>Responder consultas por email o WhatsApp</td>
+            <td>Ejecución de medidas precontractuales — art. 6.1.b RGPD</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. Política de cookies</h2>
+      <p>Una cookie es un pequeño archivo de texto que un sitio web almacena en tu dispositivo cuando lo visitas. Usamos las siguientes categorías:</p>
+
+      <h3>4.1 Cookies estrictamente necesarias</h3>
+      <p>Estas cookies son imprescindibles para el funcionamiento básico del sitio. No requieren consentimiento.</p>
+      <table class="cookie-table" role="table" aria-label="Cookies necesarias">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Finalidad</th>
+            <th scope="col">Caducidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>pm_cookie_consent</code></td>
+            <td>Pan &amp; Más</td>
+            <td>Almacena tu elección de cookies para no volver a mostrar el banner</td>
+            <td>1 año (localStorage)</td>
+          </tr>
+          <tr>
+            <td><code>pm_visited</code></td>
+            <td>Pan &amp; Más</td>
+            <td>Evita que la pantalla de carga se muestre en cada visita dentro de la misma sesión</td>
+            <td>Sesión</td>
+          </tr>
+          <tr>
+            <td><code>pm_lang</code></td>
+            <td>Pan &amp; Más</td>
+            <td>Guarda el idioma seleccionado (ES, CA, EN)</td>
+            <td>1 año (localStorage)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4.2 Cookies analíticas (requieren consentimiento)</h3>
+      <p>Solo se cargan si aceptas las cookies analíticas en el banner de consentimiento.</p>
+      <table class="cookie-table" role="table" aria-label="Cookies analíticas">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Finalidad</th>
+            <th scope="col">Caducidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>_ga</code></td>
+            <td>Google Analytics 4</td>
+            <td>Distingue usuarios únicos mediante un identificador anónimo</td>
+            <td>2 años</td>
+          </tr>
+          <tr>
+            <td><code>_ga_XXXXXXXX</code></td>
+            <td>Google Analytics 4</td>
+            <td>Almacena el estado de la sesión</td>
+            <td>2 años</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4.3 Cómo gestionar las cookies</h3>
+      <p>Puedes retirar tu consentimiento en cualquier momento eliminando las cookies de tu navegador:</p>
+      <ul>
+        <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Google Chrome</a></li>
+        <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener noreferrer">Mozilla Firefox</a></li>
+        <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Apple Safari</a></li>
+        <li><a href="https://support.microsoft.com/es-es/windows/microsoft-edge-datos-de-exploraci%C3%B3n-y-privacidad-bb8174ba-9d73-dcf2-9b4a-c582b4e640dd" target="_blank" rel="noopener noreferrer">Microsoft Edge</a></li>
+      </ul>
+      <p>Para inhabilitar el seguimiento de Google Analytics de forma global, puedes instalar el <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">complemento de inhabilitación de Google Analytics</a>.</p>
+
+      <h2>5. Transferencias internacionales</h2>
+      <p>Google Analytics 4 puede implicar transferencias de datos a servidores en Estados Unidos. Google LLC está adherido al Marco de Privacidad de Datos UE-EE.UU. (Data Privacy Framework), lo que garantiza un nivel de protección adecuado conforme al art. 45 RGPD.</p>
+
+      <h2>6. Conservación de datos</h2>
+      <p>Los datos analíticos se conservan durante el período mínimo necesario para su análisis estadístico, con un máximo de 14 meses en Google Analytics 4. Los datos de comunicaciones voluntarias se conservan mientras sea necesario para gestionar la consulta y, como máximo, 1 año.</p>
+
+      <h2>7. Tus derechos</h2>
+      <p>De acuerdo con el RGPD (UE) 2016/679 y la LOPDGDD (LO 3/2018), puedes ejercer los siguientes derechos:</p>
+      <ul>
+        <li><strong>Acceso:</strong> conocer qué datos personales tratamos sobre ti.</li>
+        <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos.</li>
+        <li><strong>Supresión:</strong> solicitar la eliminación de tus datos.</li>
+        <li><strong>Oposición:</strong> oponerte al tratamiento basado en interés legítimo.</li>
+        <li><strong>Limitación:</strong> restringir el tratamiento en determinadas circunstancias.</li>
+        <li><strong>Portabilidad:</strong> recibir tus datos en un formato estructurado.</li>
+        <li><strong>Retirada del consentimiento</strong> en cualquier momento, sin efecto retroactivo.</li>
+      </ul>
+      <p>Puedes ejercer estos derechos contactando con nosotros por email. Asimismo, tienes derecho a presentar una reclamación ante la <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos (AEPD)</a>.</p>
+
+      <h2>8. Seguridad</h2>
+      <p>Este sitio web se sirve bajo protocolo HTTPS. Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos contra accesos no autorizados, pérdida o destrucción accidental.</p>
+
+      <h2>9. Menores de edad</h2>
+      <p>Este sitio web no está dirigido a menores de 14 años. No recabamos conscientemente datos personales de menores de esa edad.</p>
+
+      <h2>10. Cambios en esta política</h2>
+      <p>Podemos actualizar esta política para reflejar cambios legales o en nuestros servicios. La fecha de última actualización siempre aparecerá al inicio del documento. Te recomendamos revisarla periódicamente.</p>
+
+      <div class="contact-box">
+        <p><strong>¿Tienes preguntas sobre privacidad?</strong></p>
+        <p>Escríbenos a <a href="mailto:hola@panmasbarcelona.com">hola@panmasbarcelona.com</a> e intentaremos responderte en un plazo de 30 días.</p>
+        <p>Pan &amp; Más · Gran Via de les Corts Catalanes, 654 · 08010 Barcelona</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>&copy; <span id="yr"></span> Pan &amp; Más. Todos los derechos reservados. · <a href="/">Inicio</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
