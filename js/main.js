@@ -273,6 +273,50 @@ window.addEventListener('resize', () => {
 })();
 
 /* ============================================================
+   MOBILE BACKGROUND PARALLAX
+   iOS Safari ignores background-attachment:fixed. On touch
+   devices, create a fixed div and move it via translateY at
+   0.3× scroll speed to simulate the depth effect.
+   ============================================================ */
+
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: none)').matches) return;
+
+  const bg = document.createElement('div');
+  bg.setAttribute('aria-hidden', 'true');
+  bg.style.cssText = [
+    'position:fixed',
+    'top:0',
+    'left:0',
+    'width:100%',
+    'height:100%',
+    'z-index:-1',
+    "background-image:url('../images/background.png')",
+    'background-size:cover',
+    'background-position:left center',
+    'background-repeat:no-repeat',
+    'will-change:transform',
+    'pointer-events:none',
+  ].join(';');
+
+  document.body.prepend(bg);
+  document.body.style.backgroundImage = 'none';
+
+  let ticking = false;
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        bg.style.transform = `translateY(${window.scrollY * -0.3}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+
+/* ============================================================
    BACK TO TOP
    ============================================================ */
 
