@@ -218,7 +218,11 @@ body {
 }
 
 @media (max-width: 768px) {
-  body { background-attachment: scroll; }
+  body {
+    background-attachment: scroll;
+    background-size: auto;
+    background-repeat: repeat;
+  }
 }
 
 img, video { display: block; max-width: 100%; height: auto; }
